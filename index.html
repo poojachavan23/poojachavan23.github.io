@@ -1,23 +1,448 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Pooja Chavan — Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pooja Chavan | Technical Project Manager</title>
   <style>
-    body { font-family: sans-serif; max-width: 700px; margin: 50px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { color: #333; }
-    a { color: #0366d6; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --accent-light: #ebf4ff;
+      --text: #2d3748;
+      --muted: #718096;
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ---- Header / Hero ---- */
+    header {
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: #fff;
+      padding: 70px 24px 60px;
+      text-align: center;
+    }
+    header h1 { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.5px; }
+    header .tagline {
+      font-size: 1.05rem;
+      margin-top: 12px;
+      color: #bee3f8;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    header .meta {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #cbd5e0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 20px;
+    }
+    header .meta span { white-space: nowrap; }
+    header .cta {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+    .btn-primary { background: #fff; color: var(--primary); }
+    .btn-primary:hover { background: #ebf4ff; text-decoration: none; transform: translateY(-2px); }
+    .btn-outline { border: 2px solid rgba(255,255,255,0.7); color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); text-decoration: none; transform: translateY(-2px); }
+
+    /* ---- Layout ---- */
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 56px 0; }
+    section:nth-child(even) { background: #fff; }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-top: 10px;
+    }
+    .section-lead { color: var(--muted); margin: 18px 0 32px; max-width: 760px; }
+
+    /* ---- About ---- */
+    .about p { margin-bottom: 16px; max-width: 800px; }
+
+    /* ---- Timeline ---- */
+    .timeline { position: relative; margin-top: 24px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px; top: 6px; bottom: 6px;
+      width: 3px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+    .job {
+      position: relative;
+      padding: 0 0 34px 40px;
+    }
+    .job:last-child { padding-bottom: 0; }
+    .job::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 6px;
+      width: 19px; height: 19px;
+      background: var(--accent);
+      border: 4px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+    .job h3 { font-size: 1.12rem; color: var(--primary); }
+    .job .company { color: var(--accent); font-weight: 600; font-size: 1rem; }
+    .job .dates {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--accent-light);
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin: 6px 0 12px;
+      font-weight: 500;
+    }
+    .job ul { list-style: none; }
+    .job li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: #4a5568;
+    }
+    .job li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ---- Skills ---- */
+    .skill-group { margin-bottom: 28px; }
+    .skill-group h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #bee3f8;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .tag.core {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ---- Education cards ---- */
+    .edu-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 4px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card .year {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    /* ---- Contact ---- */
+    .contact { text-align: center; }
+    .contact .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .contact .links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .contact .links a:hover {
+      background: var(--accent);
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      background: var(--primary);
+      color: #a0aec0;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.85rem;
+    }
+
+    /* ---- Responsive ---- */
+    @media (min-width: 700px) {
+      .edu-grid { grid-template-columns: 1fr 1fr; }
+      header { padding: 90px 24px 80px; }
+      header h1 { font-size: 3.1rem; }
+    }
   </style>
 </head>
 <body>
-  <h1>Hi, I'm Pooja</h1>
-  <p>Aspiring developer learning web development and GitHub.</p>
-  <h2>Skills I'm building</h2>
-  <ul>
-    <li>HTML &amp; CSS</li>
-    <li>Git &amp; GitHub</li>
-    <li>Problem solving</li>
-  </ul>
-  <h2>Contact</h2>
-  <p>Find me on <a href="https://github.com/poojachavan23">GitHub</a></p>
+
+  <!-- ============ HERO ============ -->
+  <header>
+    <h1>Pooja Chavan</h1>
+    <p class="tagline">Technical Project Manager · Technology Delivery · Software Engineering Leadership</p>
+    <div class="meta">
+      <span>📍 London, UK</span>
+      <span>✉️ <a href="mailto:chavan.pooja2390@gmail.com" style="color:#bee3f8;">chavan.pooja2390@gmail.com</a></span>
+      <span>📞 +44 (0) 7584 667152</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://linkedin.com/in/pooja-chavan-389757185/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-outline" href="mailto:chavan.pooja2390@gmail.com">Email Me</a>
+    </div>
+  </header>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="container about">
+      <h2 class="section-title">Professional Profile</h2>
+      <p style="margin-top:24px;">
+        Technical Project Manager and technology delivery professional with <strong>13+ years of experience</strong>
+        spanning software engineering, enterprise application delivery, technical leadership and Agile development.
+      </p>
+      <p>
+        Experienced in leading initiatives across the full <strong>Software Development Life Cycle (SDLC)</strong> — from
+        requirements analysis and solution design through development, testing, UAT, deployment and production support.
+        Skilled at translating business needs into technical solutions, coordinating cross-functional teams, managing
+        delivery plans and maintaining stakeholder alignment.
+      </p>
+      <p>
+        At <strong>VFS Global</strong>, led end-to-end delivery of an enterprise application — coordinating a 4–5-person team,
+        overseeing releases and go-live activities, and mentoring three developers. Combines hands-on Microsoft technology
+        expertise with delivery leadership.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="timeline">
+
+        <div class="job">
+          <h3>Senior Manager</h3>
+          <div class="company">VFS Global</div>
+          <div class="dates">July 2024 – July 2025</div>
+          <ul>
+            <li>Led end-to-end delivery of DigiScan, managing timelines, priorities, dependencies and milestones from requirements through production go-live.</li>
+            <li>Coordinated a 4–5-person technical team and worked with business and client stakeholders to clarify requirements and align solutions with business needs.</li>
+            <li>Managed the SDLC — solution discussions, development, testing, UAT, release planning, deployment and post-production support.</li>
+            <li>Facilitated Agile delivery activities: sprint planning, backlog discussions, daily stand-ups, reviews and retrospectives.</li>
+            <li>Managed 10 production releases and go-live activities across development, QA, infrastructure and business teams.</li>
+            <li>Led UAT and coordinated stakeholder feedback, ensuring approximately 40 defects and change requests per release were addressed before production.</li>
+            <li>Provided technical guidance and code reviews, mentored three developers, and supported delivery of other enterprise applications.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Senior Software Developer</h3>
+          <div class="company">Cygnus Technologies</div>
+          <div class="dates">December 2019 – June 2024</div>
+          <ul>
+            <li>Designed, developed and maintained enterprise web applications across the SDLC, from requirements and solution design through deployment and production support.</li>
+            <li>Worked with clients and cross-functional teams to clarify requirements and translate business needs into scalable technical solutions.</li>
+            <li>Provided technical guidance, supported task allocation and delivery planning, and mentored junior developers through code reviews and best practices.</li>
+            <li>Contributed to solution design and implementation decisions; investigated complex application issues, production defects and performance bottlenecks.</li>
+            <li>Coordinated with QA and business teams during testing and UAT, supported defect resolution and contributed to release activities.</li>
+            <li>Supported application security and role-based access management in line with business and system requirements.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Senior Software Developer</h3>
+          <div class="company">HealthAssure</div>
+          <div class="dates">March 2016 – October 2019</div>
+          <ul>
+            <li>Developed and maintained enterprise web applications across healthcare and insurance-related business domains.</li>
+            <li>Analysed requirements with business stakeholders and clients and translated them into technical solutions.</li>
+            <li>Contributed across design, development, testing, UAT, deployment and production support.</li>
+            <li>Built backend services, database components and business functionality using C#, .NET and SQL Server.</li>
+            <li>Resolved application defects and production issues in collaboration with QA and business teams; participated in code reviews and continuous improvement.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Web Developer</h3>
+          <div class="company">S Cube</div>
+          <div class="dates">September 2015 – February 2016</div>
+          <ul>
+            <li>Developed and maintained web applications and database-driven functionality using C# and .NET.</li>
+            <li>Participated in requirements analysis, application design, development, testing and deployment.</li>
+            <li>Worked with clients and internal teams to troubleshoot issues, deliver enhancements and support production applications.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Software Developer</h3>
+          <div class="company">Abacus Infosystem</div>
+          <div class="dates">October 2012 – August 2015</div>
+          <ul>
+            <li>Started professional software engineering career developing web-based business applications using C#, .NET and SQL Server.</li>
+            <li>Contributed to requirements gathering, application design, development, testing, deployment and production support.</li>
+            <li>Implemented database-driven business functionality and worked with clients and internal teams to resolve application issues.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Core Skills</h2>
+
+      <div class="skill-group" style="margin-top:32px;">
+        <h3>Project &amp; Delivery</h3>
+        <div class="tags">
+          <span class="tag core">Technical Project &amp; Delivery Management</span>
+          <span class="tag core">Agile &amp; Scrum</span>
+          <span class="tag core">SDLC Management</span>
+          <span class="tag core">Stakeholder Management</span>
+          <span class="tag">Project Planning &amp; Execution</span>
+          <span class="tag">Requirements Analysis</span>
+          <span class="tag">Cross-functional Team Leadership</span>
+          <span class="tag">Risk &amp; Issue Management</span>
+          <span class="tag">UAT Management</span>
+          <span class="tag">Release &amp; Go-Live Management</span>
+          <span class="tag">Technical Leadership &amp; Mentoring</span>
+          <span class="tag">Solution Design</span>
+          <span class="tag">Code Review &amp; Quality</span>
+          <span class="tag">Production Support &amp; Incident Resolution</span>
+          <span class="tag">Continuous Improvement</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Technical</h3>
+        <div class="tags">
+          <span class="tag core">C#</span>
+          <span class="tag core">.NET</span>
+          <span class="tag core">.NET Core</span>
+          <span class="tag core">ASP.NET MVC</span>
+          <span class="tag">ADO.NET</span>
+          <span class="tag">Entity Framework</span>
+          <span class="tag">Dapper</span>
+          <span class="tag">Web API</span>
+          <span class="tag">Java</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Hibernate</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">jQuery</span>
+          <span class="tag">AJAX</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag core">Microsoft SQL Server</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag core">Git</span>
+          <span class="tag">Azure DevOps</span>
+          <span class="tag">Visual Studio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education &amp; Certifications</h2>
+      <div class="edu-grid" style="margin-top:32px;">
+        <div class="card">
+          <h3>BSc, Information Technology</h3>
+          <p>University of Mumbai, India</p>
+          <div class="year">2011</div>
+        </div>
+        <div class="card">
+          <h3>Certifications</h3>
+          <p>Project Management Foundations</p>
+          <p>Agile Foundations</p>
+          <p>Agile Development Practices</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title" style="display:inline-block;">Get in Touch</h2>
+      <p class="section-lead" style="margin:18px auto 0;">
+        Open to opportunities in technical project management and technology delivery.
+        Right to work in the UK — Spouse/partner visa; full-time employment with any employer until September 2028.
+      </p>
+      <div class="links">
+        <a href="mailto:chavan.pooja2390@gmail.com">✉️ Email</a>
+        <a href="https://linkedin.com/in/pooja-chavan-389757185/" target="_blank" rel="noopener">💼 LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> Pooja Chavan · Built with GitHub Pages</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
